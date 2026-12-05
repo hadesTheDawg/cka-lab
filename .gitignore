@@ -1,0 +1,33 @@
+# --- Local lab config (contains your LAN layout, SSH key path, optional password hash)
+lab.env
+
+# --- Rendered cloud-init and other generated files
+build/
+
+# --- VM images / disks
+*.img
+*.qcow2
+*.iso
+*.raw
+
+# --- Kubernetes credentials & material that must never be committed
+admin.conf
+*.kubeconfig
+kubeconfig*
+.kube/
+join-command*
+*.token
+*.key
+*.pem
+*.crt
+*.csr
+*.p12
+*.pfx
+etcd-snapshot*
+*.db
+secrets/
+*.secret*
+
+# --- Misc
+.DS_Store
+*.swp

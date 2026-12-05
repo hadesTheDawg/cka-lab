@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Blocks commits that look like they contain secrets.
+# Enable once per clone:  git config core.hooksPath .githooks
+set -euo pipefail
+
+fail=0
+staged=$(git diff --cached --name-only --diff-filter=ACM)
+
+for f in $staged; do
+  case "$f" in
+    lab.env|build/*|*.key|*.pem|*.crt|admin.conf|*kubeconfig*|join-command*|etcd-snapshot*)
+      echo "BLOCKED: $f should never be committed"; fail=1 ;;
+  esac
+done
+
+patterns='BEGIN [A-Z ]*PRIVATE KEY|client-key-data:|client-certificate-data:|--discovery-token-ca-cert-hash sha256:[0-9a-f]{64}|--token [a-z0-9]{6}\.[a-z0-9]{16}|\$6\$[./A-Za-z0-9]{8,}\$'
+added="$(git diff --cached -U0 -- . ':(exclude).githooks/pre-commit' 2>/dev/null | grep '^+' || true)"
+hits="$(printf '%s\n' "$added" | grep -E "$patterns" || true)"
+if [[ -n "$hits" ]]; then
+  echo "BLOCKED: staged changes contain something that looks like a key, token, kubeconfig credential or password hash:"
+  printf '%s\n' "$hits" | cut -c1-80
+  fail=1
+fi
+
+[[ $fail -eq 0 ]] || { echo "Fix the above (or move it to a gitignored file) and try again."; exit 1; }
