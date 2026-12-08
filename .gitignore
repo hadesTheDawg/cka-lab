@@ -31,3 +31,6 @@ secrets/
 # --- Misc
 .DS_Store
 *.swp
+
+# --- Exam answers, grader and fault injection — never in git
+exam/private/

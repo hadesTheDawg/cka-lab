@@ -6,6 +6,36 @@ Reference: <https://kubernetes.io/docs/setup/production-environment/tools/kubead
 ssh cka-cp1
 sudo -i
 ```
+## Pre-Flight: Ease of life features
+```bash
+echo 'source <(kubectl completion bash)' >> ~/.bashrc
+snap install yaml-language-server
+curl -fLo ~/.vim/autoload/plug.vim --create-dirs \
+    https://githubusercontent.com
+curl -fLo ~/.vim/autoload/plug.vim --create-dirs \
+  https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
+cat <<'EOF' >> ~/.vim/plugged
+call plug#begin('~/.vim/plugged')
+Plug 'prabirshrestha/vim-lsp'
+Plug 'mattn/vim-lsp-settings'
+Plug 'prabirshrestha/asyncomplete.vim'
+Plug 'prabirshrestha/asyncomplete-lsp.vim'
+call plug#end()
+
+" Enable Kubernetes schema matching for YAML files
+let g:lsp_settings = {
+\  'yaml-language-server': {
+\    'workspace_config': {
+\      'yaml': {
+\        'schemas': {
+\          'kubernetes': '/*.yaml'
+\        }
+\      }
+\    }
+\  }
+\}
+EOF
+```
 
 ## 1. Pre-pull images (optional, shows what the control plane is made of)
 
@@ -13,6 +43,7 @@ sudo -i
 kubeadm config images list
 kubeadm config images pull
 crictl images
+kubeadm config print init-defaults # Print the kube system defaults of the currently installed version 
 ```
 
 ## 2. Write a kubeadm config

@@ -33,6 +33,7 @@ A hands-on, from-scratch Kubernetes lab for the **Certified Kubernetes Administr
 | 08 | [Snapshots & reset](docs/08-snapshots-and-reset.md) | gmk |
 | 09 | [Add-ons: Helm, metrics-server, storage, Gateway API](docs/09-addons.md) | cka-cp1 |
 | 10 | [**Exam prep: plan, domains, drills**](docs/10-exam-prep.md) | — |
+| 11 | [**Practice exam: easy / medium / hard, auto-graded**](exam/README.md) | cka-cp1 |
 
 Track progress in [PROGRESS.md](PROGRESS.md).
 

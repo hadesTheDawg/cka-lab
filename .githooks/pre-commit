@@ -8,7 +8,7 @@ staged=$(git diff --cached --name-only --diff-filter=ACM)
 
 for f in $staged; do
   case "$f" in
-    lab.env|build/*|*.key|*.pem|*.crt|admin.conf|*kubeconfig*|join-command*|etcd-snapshot*)
+    lab.env|build/*|exam/private/*|*.key|*.pem|*.crt|admin.conf|*kubeconfig*|join-command*|etcd-snapshot*)
       echo "BLOCKED: $f should never be committed"; fail=1 ;;
   esac
 done
